@@ -1,3 +1,46 @@
+
 backend:
   name: turbo-github
   turbo_site_id: 8ba69c38-8a9e-401c-8e5f-dc13f7ab56f1
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "articles"
+    label: "Blog Articles"
+    folder: "content/articles"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - label: "Article Title"
+        name: "title"
+        widget: "string"
+
+      - label: "URL Slug"
+        name: "slug"
+        widget: "string"
+        required: false
+
+      - label: "Short Description"
+        name: "description"
+        widget: "text"
+
+      - label: "Featured Image"
+        name: "featured_image"
+        widget: "image"
+        required: false
+
+      - label: "Author"
+        name: "author"
+        widget: "string"
+
+      - label: "Publication Date"
+        name: "date"
+        widget: "datetime"
+
+      - label: "Article Content"
+        name: "body"
+        widget: "markdown"
